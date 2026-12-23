@@ -1,6 +1,6 @@
 {
   "name": "uh-oh-mono",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A coding font that turns dangerous commands red, so you notice before you press Yes.",
   "type": "module",
   "bin": { "uh-oh-mono": "bin/cli.mjs" },

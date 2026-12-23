@@ -31,10 +31,13 @@ The installer sets these in VS Code, Cursor, Windsurf and VSCodium:
 | Setting | Value | Why |
 |---|---|---|
 | `editor.fontFamily` | Uh-Oh Mono first, then your own | |
-| `editor.fontLigatures` | `true` | The red marks are ligatures |
 | `terminal.integrated.fontFamily` | Uh-Oh Mono first, then your own | |
-| `terminal.integrated.fontLigatures.enabled` | `true` | Same reason |
 | `terminal.integrated.gpuAcceleration` | `off` | With it on, the terminal draws one word at a time and never sees `rm -rf` whole |
+
+For other apps, install the font and pick **Uh-Oh Mono** yourself:
+
+- **Mac Terminal:** Settings > Profiles > Font
+- **Codex app:** Settings > Appearance > Code font
 
 Turning GPU drawing off can make a very busy terminal slower. Use `--no-terminal` to skip the terminal settings, `--no-editor` to skip the editor ones, or `--font-only` to change no settings.
 
@@ -44,11 +47,13 @@ Turning GPU drawing off can make a very busy terminal slower. Use `--no-terminal
 |---|---|
 | VS Code editor and terminal (macOS) | Works |
 | Claude Code in the VS Code terminal (macOS) | Works |
+| Mac Terminal | Works |
+| Codex app: terminal and message box (macOS) | Works |
 | Cursor editor and terminal (macOS) | Worked with an early build |
-| Codex, Gemini CLI, IntelliJ, Terminal.app, iTerm2, Ghostty, Kitty | Not tested yet |
+| Codex approval prompts, Gemini CLI, IntelliJ, iTerm2, Ghostty, Kitty | Not tested yet |
 | Windows and Linux | Not tested yet |
 
-An app needs to support both ligatures and colour fonts. With ligatures but no colour, the command should appear as a solid block instead of red.
+The marks stay on even in apps that turn ligatures off. An app does need to support colour fonts and draw whole lines, not single words or letters. Without colour support, the command should appear as a solid block instead of red.
 
 ## What it can't do
 

@@ -78,11 +78,9 @@ function wantedSettings(values, options) {
   const wanted = {};
   if (options.editor) {
     wanted['editor.fontFamily'] = withFont(values['editor.fontFamily']);
-    wanted['editor.fontLigatures'] = true;
   }
   if (options.terminal) {
     wanted['terminal.integrated.fontFamily'] = withFont(values['terminal.integrated.fontFamily'] || values['editor.fontFamily']);
-    wanted['terminal.integrated.fontLigatures.enabled'] = true;
     // With GPU drawing on, the terminal draws word by word and never sees "rm -rf" whole.
     wanted['terminal.integrated.gpuAcceleration'] = 'off';
   }
@@ -177,7 +175,12 @@ function install(options) {
       }
     }
   }
-  if (!options.dryRun) console.log('\nQuit and reopen your editor to see it. Undo with: uh-oh-mono uninstall');
+  if (!options.dryRun) console.log(`
+Quit and reopen your editor to see it.
+Other apps: pick "Uh-Oh Mono" in their font settings.
+  Mac Terminal: Settings > Profiles > Font
+  Codex app: Settings > Appearance > Code font
+Undo with: uh-oh-mono uninstall`);
 }
 
 function uninstall() {
@@ -203,9 +206,9 @@ function status() {
   for (const { name, file } of findEditors()) {
     try {
       const { values } = readSettings(file);
-      const editor = values['editor.fontFamily']?.includes('Uh-Oh Mono') && Boolean(values['editor.fontLigatures']);
+      const editor = values['editor.fontFamily']?.includes('Uh-Oh Mono');
       const terminal = (values['terminal.integrated.fontFamily'] || values['editor.fontFamily'])?.includes('Uh-Oh Mono')
-        && values['terminal.integrated.fontLigatures.enabled'] === true && values['terminal.integrated.gpuAcceleration'] === 'off';
+        && values['terminal.integrated.gpuAcceleration'] === 'off';
       console.log(`${name}: editor ${editor ? 'on' : 'off'}, terminal ${terminal ? 'on' : 'off'}`);
     } catch (error) {
       console.log(`${name}: ${error.message}`);

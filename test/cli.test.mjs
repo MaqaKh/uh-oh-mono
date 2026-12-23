@@ -69,7 +69,7 @@ test('a setting changed after install is kept', { skip }, (t) => {
 test('missing settings file is created, then removed again', { skip }, (t) => {
   const s = sandbox(t);
   assert.equal(s.run('install').status, 0);
-  assert.equal(parse(s.read())['editor.fontLigatures'], true);
+  assert.equal(parse(s.read())['editor.fontFamily'], "'Uh-Oh Mono', monospace");
   s.run('uninstall');
   assert.equal(fs.existsSync(s.file), false);
 });

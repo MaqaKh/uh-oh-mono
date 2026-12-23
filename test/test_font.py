@@ -27,11 +27,11 @@ SAFE = [
 ]
 
 
-def marks(font, text):
+def marks(font, text, features=None):
     buffer = hb.Buffer()
     buffer.add_str(text)
     buffer.guess_segment_properties()
-    hb.shape(font, buffer, {})
+    hb.shape(font, buffer, features or {})
     return "".join(text[g.cluster] if font.glyph_to_string(g.codepoint).endswith(".uhoh") else "\0"
                    for g in buffer.glyph_infos).strip("\0")
 
@@ -40,9 +40,12 @@ failures = checks = 0
 for path in sorted((ROOT / "fonts").glob("*.ttf")):
     font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
     cases = {**{f"x; {t} y": t for t, _ in read_rules(ROOT / "rules.txt")}, **RISKY, **{s: "" for s in SAFE}}
-    for text, expected in cases.items():
+    # Some apps, such as Codex, turn ligatures off. The marks must survive that.
+    ligatures_off = {"calt": False, "liga": False, "clig": False}
+    runs = [(t, e, f) for t, e in cases.items() for f in (None, ligatures_off)]
+    for text, expected, features in runs:
         checks += 1
-        got = marks(font, text)
+        got = marks(font, text, features)
         if got != expected:
             failures += 1
             print(f"FAIL {path.name}: {text!r} marked {got!r}, expected {expected!r}")

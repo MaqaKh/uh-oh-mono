@@ -51,7 +51,10 @@ def feature_code(rules, cmap, red):
             parts.append(f"ignore sub uhoh.box {plain};")
         parts.append("sub %s;" % " ".join(glyph(c) + "' lookup RED" for c in text))
         out.append("lookup R%d {\n%s\n} R%d;" % (i, "\nsubtable;\n".join(parts), i))
-    out.append("feature calt { %s } calt;" % " ".join(f"lookup R{i};" for i in range(len(rules))))
+    # calt is what the terminal reader looks for. rclt is the "required" version, which
+    # keeps working in apps that turn ligatures off.
+    for tag in ("calt", "rclt"):
+        out.append("feature %s { %s } %s;" % (tag, " ".join(f"lookup R{i};" for i in range(len(rules))), tag))
     return "\n".join(out)
 
 
