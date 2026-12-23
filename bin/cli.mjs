@@ -8,6 +8,7 @@ import { applyEdits, modify, parse } from 'jsonc-parser';
 
 const HOME = os.homedir();
 const FONT_SOURCE = fileURLToPath(new URL('../fonts/', import.meta.url));
+const THEME_SOURCE = fileURLToPath(new URL('../themes/uh-oh.tmTheme', import.meta.url));
 const STATE_DIR = path.join(HOME, '.uh-oh-mono');
 const STATE_FILE = path.join(STATE_DIR, 'state.json');
 const FAMILY = "'Uh-Oh Mono'";
@@ -36,6 +37,8 @@ const fontDir = () => ({
   win32: path.join(process.env.LOCALAPPDATA ?? path.join(HOME, 'AppData', 'Local'), 'Microsoft', 'Windows', 'Fonts'),
 }[process.platform] ?? path.join(process.env.XDG_DATA_HOME ?? path.join(HOME, '.local', 'share'), 'fonts'));
 
+const codexHome = () => process.env.CODEX_HOME ?? path.join(HOME, '.codex');
+const codexTheme = () => path.join(codexHome(), 'themes', 'uh-oh.tmTheme');
 const fontFiles = () => fs.readdirSync(FONT_SOURCE).filter((f) => f.endsWith('.ttf'));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -118,6 +121,21 @@ function refreshFontCache() {
   } catch { /* fontconfig is not installed; apps will find the font on restart */ }
 }
 
+// The Codex CLI colours each part of a command separately, which hides it from the font.
+// This theme keeps shell commands one colour. The user picks it with /theme.
+function installCodexTheme() {
+  if (!fs.existsSync(codexHome())) return;
+  fs.mkdirSync(path.dirname(codexTheme()), { recursive: true });
+  fs.copyFileSync(THEME_SOURCE, codexTheme());
+  console.log('Codex CLI: theme added. Type /theme in Codex and pick "uh-oh"');
+}
+
+function removeCodexTheme() {
+  if (!fs.existsSync(codexTheme())) return;
+  fs.rmSync(codexTheme());
+  console.log('Codex CLI: theme removed. If you were using it, type /theme in Codex and pick another');
+}
+
 function changeEditor({ name, file }, options, state) {
   const { text, values } = readSettings(file);
   const wanted = wantedSettings(values, options);
@@ -164,6 +182,8 @@ function install(options) {
     console.log(`Font installed in ${fontDir()}`);
   }
   if (options.settings) {
+    if (!options.dryRun) installCodexTheme();
+    else if (fs.existsSync(codexHome())) console.log(`Would add a Codex CLI theme: ${codexTheme()}`);
     const editors = findEditors();
     if (!editors.length) console.log(`No VS Code style editor found. Pick "Uh-Oh Mono" in your app's font settings.`);
     for (const editor of editors) {
@@ -194,6 +214,7 @@ function uninstall() {
       process.exitCode = 1;
     }
   }
+  removeCodexTheme();
   removeFonts();
   if (Object.keys(state.files).length) saveState(state);
   else fs.rmSync(STATE_DIR, { recursive: true, force: true });

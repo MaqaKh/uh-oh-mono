@@ -34,12 +34,16 @@ The installer sets these in VS Code, Cursor, Windsurf and VSCodium:
 | `terminal.integrated.fontFamily` | Uh-Oh Mono first, then your own | |
 | `terminal.integrated.gpuAcceleration` | `off` | With it on, the terminal draws one word at a time and never sees `rm -rf` whole |
 
+Turning GPU drawing off can make a very busy terminal slower. Use `--no-terminal` to skip the terminal settings, `--no-editor` to skip the editor ones, or `--font-only` to change no settings.
+
 For other apps, install the font and pick **Uh-Oh Mono** yourself:
 
 - **Mac Terminal:** Settings > Profiles > Font
 - **Codex app:** Settings > Appearance > Code font
 
-Turning GPU drawing off can make a very busy terminal slower. Use `--no-terminal` to skip the terminal settings, `--no-editor` to skip the editor ones, or `--font-only` to change no settings.
+### Codex CLI
+
+Codex gives each part of a command its own colour, which hides it from the font. The installer adds a theme that keeps shell commands one colour and leaves other code coloured. To switch it on, type `/theme` in Codex and pick **uh-oh**. It is made for dark terminals.
 
 ## Where it works
 
@@ -50,7 +54,7 @@ Turning GPU drawing off can make a very busy terminal slower. Use `--no-terminal
 | Mac Terminal | Works |
 | Codex app: terminal and message box (macOS) | Works |
 | Cursor editor and terminal (macOS) | Worked with an early build |
-| Codex CLI approval prompt | Partly: the main command line is not marked, but the same command is red just above it and in answer 2 |
+| Codex CLI approval prompt (macOS) | Works with our [Codex theme](#codex-cli) |
 | Gemini CLI, IntelliJ, iTerm2, Ghostty, Kitty | Not tested yet |
 | Windows and Linux | Not tested yet |
 
@@ -61,7 +65,7 @@ The marks stay on even in apps that turn ligatures off. An app does need to supp
 **This is a highlighter, not a guard.** It does not block anything, and a command that isn't red is not proven safe.
 
 - It only knows the exact text in [`rules.txt`](rules.txt). `rm -r -v -f` or a command hidden in a script will not turn red.
-- In a terminal, it misses commands whose words have different colours, such as a green `rm` and a yellow `-rf`. The Codex CLI does this in its approval prompt.
+- In a terminal, it misses commands whose words have different colours, such as a green `rm` and a yellow `-rf`. The Codex CLI does this too, unless you use our theme.
 - It can't help when nobody is looking, for example when the agent runs without asking.
 - It sometimes marks harmless text, such as a tutorial that mentions `rm -rf`.
 

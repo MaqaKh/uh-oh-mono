@@ -100,3 +100,15 @@ test('a linked settings file stays a link', { skip }, (t) => {
   assert.ok(fs.lstatSync(s.file).isSymbolicLink());
   assert.deepEqual(parse(fs.readFileSync(real, 'utf8')), parse(USER));
 });
+
+test('the Codex theme is added only when Codex is there, and removed again', { skip }, (t) => {
+  const s = sandbox(t, USER);
+  const theme = path.join(s.home, '.codex/themes/uh-oh.tmTheme');
+  s.run('install');
+  assert.equal(fs.existsSync(path.join(s.home, '.codex')), false);
+  fs.mkdirSync(path.join(s.home, '.codex'));
+  s.run('install');
+  assert.ok(fs.existsSync(theme));
+  s.run('uninstall');
+  assert.equal(fs.existsSync(theme), false);
+});
