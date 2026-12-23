@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a font that highlights your words</title>
+<meta name="description" content="Type any words. Download a font that highlights them as you type. No extension, nothing uploaded.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="fonts/start.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Start; src: url(fonts/start.woff2) format("woff2"); }
+:root { --mark: #cc292e; --on-mark: #fff; --line: #c9c9c9; --quiet: #565656; --page: Start; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(20px, 4vw, 56px); background: #fff; color: #000; font: 17px/1.55 var(--page), Inter, system-ui, sans-serif; }
+main, footer { max-width: 1240px; margin: 0 auto; }
+h1 { max-width: 15em; margin: 0 0 .35em; font-size: clamp(38px, 6.4vw, 84px); font-weight: 400; line-height: 1.12; letter-spacing: 0; text-wrap: balance; }
+.lead { max-width: 34em; margin: 0 0 clamp(32px, 5vw, 60px); font-size: 20px; }
+.work { display: grid; grid-template-columns: minmax(270px, 350px) 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+label, legend { display: block; padding: 0; margin-bottom: 8px; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+form { display: grid; gap: 26px; }
+textarea, input[type=text] { width: 100%; border: 1px solid #767676; border-radius: 0; padding: 12px 14px; background: #fff; color: inherit; font: inherit; }
+#words { height: 168px; resize: vertical; }
+.hint { margin: 8px 0 0; color: var(--quiet); font-size: 15px; line-height: 1.45; }
+.lists { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; }
+.lists button { border: 0; padding: 4px 0; background: none; color: inherit; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.colors { display: flex; align-items: center; gap: 10px; }
+.colors input[type=radio] { appearance: none; width: 34px; height: 34px; margin: 0; background: var(--c); cursor: pointer; }
+.colors input[type=radio]:checked { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #000; }
+.colors input[type=color] { width: 44px; height: 34px; margin-left: 6px; border: 1px solid #767676; padding: 2px; background: #fff; cursor: pointer; }
+.choice { display: flex; gap: 10px; align-items: center; margin: 0; padding: 4px 0; }
+.choice input { width: 18px; height: 18px; margin: 0; accent-color: #000; }
+#own { width: 100%; margin-top: 8px; font: inherit; font-size: 15px; }
+#download { width: 100%; border: 0; padding: 16px 18px; background: #000; color: #fff; font: inherit; font-size: 19px; text-align: left; cursor: pointer; }
+#download:disabled { background: #e4e4e4; color: #565656; cursor: default; }
+#status { min-height: 1.5em; margin: 10px 0 0; font-size: 15px; line-height: 1.45; }
+#status.bad { border-left: 4px solid #000; padding-left: 10px; }
+#sample { height: max(470px, 60vh); border: 0; border-top: 1px solid #000; border-bottom: 1px solid var(--line); padding: 20px 0; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.5; resize: vertical; }
+:focus-visible { outline: 3px solid #1a5fff; outline-offset: 3px; }
+#sample:focus-visible, #words:focus-visible, #name:focus-visible { outline-offset: 0; }
+.after { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px clamp(28px, 5vw, 72px); margin-top: clamp(40px, 6vw, 80px); }
+h2 { margin: 0 0 8px; font-size: 24px; font-weight: 400; line-height: 1.25; }
+.after p { max-width: 32em; margin: 0 0 10px; }
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--quiet); font-size: 15px; }
+a { color: inherit; text-underline-offset: 3px; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) { .work { grid-template-columns: 1fr; } #sample { height: 330px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Some words should never slip past you.</h1>
+  <p class="lead">Type them here and download a font that highlights them as you write. There's no extension to install. The colour is part of the font.</p>
+
+  <div class="work">
+    <form id="form">
+      <div>
+        <label for="words">Words to highlight</label>
+        <textarea id="words" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="words-hint"></textarea>
+        <p class="hint" id="words-hint">One per line. Add * to catch longer words too: token* also finds tokens.</p>
+        <div class="lists" id="lists" aria-label="Ready-made lists"></div>
+      </div>
+      <fieldset>
+        <legend>Colour</legend>
+        <div class="colors" id="colors"></div>
+      </fieldset>
+      <fieldset id="bases">
+        <legend>Font</legend>
+        <label class="choice"><input type="radio" name="base" value="Inter-Regular.ttf" checked> Inter, for everyday writing</label>
+        <label class="choice"><input type="radio" name="base" value="JetBrainsMonoNL-Regular.ttf"> JetBrains Mono, for code</label>
+        <label class="choice"><input type="radio" name="base" value="own"> My own .ttf file</label>
+        <div id="own-box" hidden>
+          <input type="file" id="own" accept=".ttf" aria-label="Choose your font file">
+          <p class="hint">It stays on your computer. Check that its licence allows changes. Its own ligatures and special letter shapes are removed, so Arabic and similar scripts won't work.</p>
+        </div>
+      </fieldset>
+      <div>
+        <label for="name">Font name</label>
+        <input type="text" id="name" value="My Words" maxlength="28" autocomplete="off" spellcheck="false">
+      </div>
+      <div>
+        <button id="download" disabled>Getting ready</button>
+        <p id="status" role="status"></p>
+      </div>
+    </form>
+
+    <div>
+      <label for="sample">Try it</label>
+      <textarea id="sample" spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <div class="after">
+    <section>
+      <h2>Install it</h2>
+      <p>Open the downloaded file and choose Install. Restart your app, then pick your font by name in its settings.</p>
+      <p>Changed your words? Give the new font a new name, or remove the old one first.</p>
+    </section>
+    <section>
+      <h2>Where it works</h2>
+      <p>Apps that let you choose a font and support colour fonts. Tested on a Mac in Safari, TextEdit and Pages.</p>
+      <p>Microsoft Word isn't tested yet. Some apps may show a solid block instead of colour, or no marks.</p>
+    </section>
+    <section>
+      <h2>What it can't do</h2>
+      <p>It matches exact text. It doesn't know spelling mistakes or other forms of a word, and it doesn't block anything. Only you see the marks, unless others use your font too.</p>
+    </section>
+  </div>
+</main>
+<footer>Your words and font files stay in this browser. The font builder itself loads from jsDelivr. <a href="https://github.com/MaqaKh/uh-oh-mono">Part of Uh-Oh Mono</a>, the coding font that turns rm -rf red.</footer>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const LISTS = {
+  "Before I deploy": ["prod\nproduction\nmaster\ndelete\ndrop\nforce\nrollback", "Can you deploy this to production before lunch?\n\nI'll drop the old table first, then force the migration. If prod looks slow we can roll back, or delete the cache."],
+  "Filler words": ["very\nreally\njust\nactually\nbasically\nliterally\nquite", "I just wanted to say that this is actually a very good idea. It's basically done, and I really think people will literally love it."],
+  "Keep private": ["password\napi key\nsecret*\ntoken*\nconfidential\npassport\nsalary", "Hi! The API key is in the shared doc, next to the admin password.\n\nPlease treat the salary numbers as confidential."],
+  "Sounds like AI": ["delve*\ntapestry\nseamless*\nleverage*\nrobust\ngame-changer\nin today's", "In today's fast-moving world, let's delve into a robust tapestry of tools that seamlessly leverage your data. It's a game-changer."],
+};
+const COLORS = { Red: "#cc292e", Yellow: "#ffd60a", Green: "#0f8a4b", Blue: "#1f5eff", Pink: "#ff5fa2" };
+const FIRST = ["never\nprod\npassword", "Never paste a password into chat.\n\nI'm about to run this on prod. Wait, no. The product is fine, the password file is not.\n\nWrite anything here."];
+
+$("words").value = FIRST[0];
+$("sample").value = FIRST[1];
+for (const [title, [words, text]] of Object.entries(LISTS)) {
+  const button = Object.assign(document.createElement("button"), { type: "button", textContent: title });
+  button.onclick = () => { $("words").value = words; $("sample").value = text; changed(0); };
+  $("lists").append(button);
+}
+for (const [title, value] of Object.entries(COLORS)) {
+  const input = Object.assign(document.createElement("input"), { type: "radio", name: "color", value, title, checked: title === "Red" });
+  input.setAttribute("aria-label", title);
+  input.style.setProperty("--c", value);
+  $("colors").append(input);
+}
+const picker = Object.assign(document.createElement("input"), { type: "color", value: "#7a3cff", title: "Any colour" });
+picker.setAttribute("aria-label", "Any colour");
+$("colors").append(picker);
+let color = COLORS.Red;
+$("colors").addEventListener("input", (event) => {
+  color = event.target.value;
+  if (event.target === picker) document.querySelectorAll("[name=color]").forEach((r) => (r.checked = false));
+  changed(150);
+});
+
+const worker = new Worker("worker.js", { type: "module" });
+let timer, latest = 0, shown = 0, ready = false, bytes = null, face = null, ownFont = null;
+
+function say(text, bad = false) { $("status").textContent = text; $("status").classList.toggle("bad", bad); }
+function button(on, text) { $("download").disabled = !on; $("download").textContent = text; }
+const fontName = () => $("name").value.replace(/[^A-Za-z0-9 -]/g, "").replace(/\s+/g, " ").trim() || "My Words";
+
+function changed(wait = 400) {
+  clearTimeout(timer);
+  latest++;
+  bytes = null;
+  button(false, ready ? "Making your font" : "Getting ready");
+  timer = setTimeout(send, wait);
+}
+function send() {
+  const base = document.querySelector("[name=base]:checked").value;
+  if (base === "own" && !ownFont) return button(false, "Choose your font file");
+  worker.postMessage({ id: latest, words: $("words").value, color, name: fontName(), base, own: base === "own" ? ownFont : null });
+}
+worker.onmessage = async ({ data }) => {
+  if (data.ready) { ready = true; return; }
+  if (data.fatal) { button(false, "Not available"); return say("The font builder could not load. Check your connection and reload the page.", true); }
+  if (data.id !== latest) return;
+  if (data.error) { button(false, "Download font"); return say(data.error, true); }
+  const family = "Mine" + ++shown;
+  const next = new FontFace(family, data.font.slice(0));
+  try { await next.load(); } catch { button(false, "Download font"); return say("Your browser could not read the finished font. Try another font file.", true); }
+  if (data.id !== latest) return;
+  document.fonts.add(next);
+  document.documentElement.style.setProperty("--page", family);
+  if (face) { const old = face; setTimeout(() => document.fonts.delete(old), 500); }
+  face = next;
+  bytes = data.font;
+  say("");
+  button(true, `Download ${fontName()}.ttf`);
+};
+worker.onerror = () => { button(false, "Not available"); say("The font builder could not start. Try a current version of Chrome, Safari or Firefox.", true); };
+
+$("words").addEventListener("input", () => changed());
+$("name").addEventListener("input", () => changed());
+$("bases").addEventListener("change", async (event) => {
+  if (event.target.id === "own") {
+    const file = event.target.files[0];
+    ownFont = file ? await file.arrayBuffer() : null;
+    if (file && $("name").value === "My Words") $("name").value = ("My " + file.name.replace(/\.ttf$/i, "").replace(/[^A-Za-z0-9 -]/g, " ").trim()).slice(0, 28);
+  }
+  $("own-box").hidden = document.querySelector("[name=base]:checked").value !== "own";
+  say("");
+  changed(0);
+});
+$("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!bytes) return;
+  const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([bytes], { type: "font/ttf" })), download: `${fontName()}.ttf` });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  say("Downloaded. Open the file to install it.");
+});
+changed(0);
+</script>
+</body>
+</html>

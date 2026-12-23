@@ -59,6 +59,23 @@ For other apps, install the font and pick **Uh-Oh Mono** yourself:
 
 Codex gives each part of a command its own colour, which hides it from the font. The installer adds a theme that keeps shell commands one colour and leaves other code coloured. To switch it on, type `/theme` in Codex and pick **uh-oh**. It is made for dark terminals.
 
+## Make your own
+
+Your own words, your own font: **[maqakh.github.io/uh-oh-mono/make](https://maqakh.github.io/uh-oh-mono/make/)**
+
+![A web page where the words never, prod and password are red everywhere they appear](docs/make.png)
+
+Type any words, pick a colour and download the font. It finds them in any letter case, as whole words only: "prod" is marked, "product" is not. Use Inter, JetBrains Mono or your own `.ttf` file. Your words and fonts stay in your browser.
+
+So far, these fonts show their marks in Safari, Chromium, TextEdit and Pages on a Mac. Microsoft Word has not been tested yet.
+
+Or make one from the command line:
+
+```sh
+pip install -r build/requirements.txt
+python build/build.py make/fonts/Inter-Regular.ttf MyWords.ttf --name "My Words" --words "prod, api key, token*" --color "#ffd60a"
+```
+
 ## Where it works
 
 | App | Status |
@@ -91,10 +108,11 @@ Add a line to [`rules.txt`](rules.txt) and rebuild:
 pip install -r build/requirements.txt
 sh build/build-all.sh path/to/JetBrainsMono-2.304/fonts/ttf
 python test/test_font.py
+python test/test_words.py
 npm install && npm test
 ```
 
-You can also add the red marks to your own monospaced `.ttf` font, if its licence allows changes:
+You can also add the red marks for these commands to your own `.ttf` font, if its licence allows changes:
 
 ```sh
 python build/build.py MyFont.ttf MyFont-UhOh.ttf --name "My Uh-Oh Font"
@@ -104,4 +122,4 @@ Your font's own ligatures are replaced by the red marks.
 
 ## Licence
 
-The fonts are based on [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and use the [SIL Open Font License 1.1](fonts/OFL.txt). The code is [MIT](LICENSE). This project is not connected to JetBrains.
+The fonts are based on [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and use the [SIL Open Font License 1.1](fonts/OFL.txt). The font maker also uses [Inter](https://github.com/rsms/inter), under the [same licence](make/fonts/Inter-OFL.txt). The code is [MIT](LICENSE). This project is not connected to JetBrains or Inter.
