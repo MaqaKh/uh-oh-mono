@@ -50,7 +50,8 @@ Turning GPU drawing off can make a very busy terminal slower. Use `--no-terminal
 | Mac Terminal | Works |
 | Codex app: terminal and message box (macOS) | Works |
 | Cursor editor and terminal (macOS) | Worked with an early build |
-| Codex approval prompts, Gemini CLI, IntelliJ, iTerm2, Ghostty, Kitty | Not tested yet |
+| Codex CLI approval prompt | Partly: the main command line is not marked, but the same command is red just above it and in answer 2 |
+| Gemini CLI, IntelliJ, iTerm2, Ghostty, Kitty | Not tested yet |
 | Windows and Linux | Not tested yet |
 
 The marks stay on even in apps that turn ligatures off. An app does need to support colour fonts and draw whole lines, not single words or letters. Without colour support, the command should appear as a solid block instead of red.
@@ -60,7 +61,7 @@ The marks stay on even in apps that turn ligatures off. An app does need to supp
 **This is a highlighter, not a guard.** It does not block anything, and a command that isn't red is not proven safe.
 
 - It only knows the exact text in [`rules.txt`](rules.txt). `rm -r -v -f` or a command hidden in a script will not turn red.
-- In a terminal, it misses commands whose words have different colours, such as a green `rm` and a yellow `-rf`.
+- In a terminal, it misses commands whose words have different colours, such as a green `rm` and a yellow `-rf`. The Codex CLI does this in its approval prompt.
 - It can't help when nobody is looking, for example when the agent runs without asking.
 - It sometimes marks harmless text, such as a tutorial that mentions `rm -rf`.
 
