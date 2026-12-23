@@ -34,7 +34,15 @@ The installer sets these in VS Code, Cursor, Windsurf and VSCodium:
 | `terminal.integrated.fontFamily` | Uh-Oh Mono first, then your own | |
 | `terminal.integrated.gpuAcceleration` | `off` | With it on, the terminal draws one word at a time and never sees `rm -rf` whole |
 
-Turning GPU drawing off can make a very busy terminal slower. Use `--no-terminal` to skip the terminal settings, `--no-editor` to skip the editor ones, or `--font-only` to change no settings.
+Turning GPU drawing off makes the terminal work harder. On an M3 Pro Mac, VS Code stayed at 120 frames a second in every test, but:
+
+| Test | GPU drawing on | Off, with Uh-Oh Mono |
+|---|---|---|
+| Print 9.3 MB of coloured text | 0.9 s | 1.3 s |
+| Redraw the whole screen 30 times a second | 6% busy | 34% busy |
+| 200 log lines a second | 4% busy | 17% busy |
+
+"Busy" is VS Code's main thread. Slower computers may notice the difference. Use `--no-terminal` to skip the terminal settings, `--no-editor` to skip the editor ones, or `--font-only` to change no settings.
 
 For other apps, install the font and pick **Uh-Oh Mono** yourself:
 
@@ -53,7 +61,7 @@ Codex gives each part of a command its own colour, which hides it from the font.
 | Claude Code in the VS Code terminal (macOS) | Works |
 | Mac Terminal | Works |
 | Codex app: terminal and message box (macOS) | Works |
-| Cursor editor and terminal (macOS) | Worked with an early build |
+| Cursor editor and terminal (macOS) | Works |
 | Codex CLI approval prompt (macOS) | Works with our [Codex theme](#codex-cli) |
 | Gemini CLI, IntelliJ, iTerm2, Ghostty, Kitty | Not tested yet |
 | Windows and Linux | Not tested yet |
