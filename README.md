@@ -67,7 +67,7 @@ Your own words, your own font: **[maqakh.github.io/uh-oh-mono/make](https://maqa
 
 Type any words, pick a colour and download the font. It finds them in any letter case, as whole words only: "prod" is marked, "product" is not. Use Inter, JetBrains Mono or your own `.ttf` file. Your words and fonts stay in your browser.
 
-So far, these fonts show their marks in Safari, Chromium, TextEdit and Pages on a Mac. Microsoft Word has not been tested yet.
+So far, these fonts show their marks in Safari, Chromium, TextEdit, Pages and Microsoft Word on a Mac.
 
 Or make one from the command line:
 
