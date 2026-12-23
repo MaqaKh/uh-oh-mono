@@ -1,0 +1,72 @@
+# Commands that turn red. One per line. Longest match wins.
+# A * at the end also matches longer words: "rm -rf*" catches "rm -rfv".
+# Each rule must be plain ASCII and match text exactly. Fonts have no wildcards.
+
+# Deleting files
+rm -rf*
+rm -fr*
+rm -Rf*
+rm -r -f*
+rm -f -r*
+rm --recursive --force
+--no-preserve-root
+Remove-Item -Recurse -Force
+find . -delete
+
+# Git history and uncommitted work
+git push --force
+git push -f
+origin main --force
+origin master --force
+origin main -f
+origin master -f
+git reset --hard
+git clean -fd
+git clean -fdx
+git clean -xdf
+git clean -dfx
+git checkout -- .
+git stash clear
+git branch -D
+
+# Databases
+DROP TABLE
+DROP DATABASE
+DROP SCHEMA
+TRUNCATE TABLE
+drop table
+drop database
+drop schema
+truncate table
+
+# Infrastructure
+terraform destroy
+kubectl delete
+helm uninstall
+docker system prune
+docker volume rm
+aws s3 rb
+aws s3 rm
+
+# Running a download straight away
+| sudo -E bash
+| sudo bash
+| sudo sh
+| bash
+| zsh
+| sh
+|bash
+|zsh
+|sh
+
+# Disks and permissions
+chmod -R 777
+chmod 777
+mkfs*
+dd of=/dev/*
+> /dev/sd*
+:(){ :|:& };:
+
+# Turning an agent's own safety off
+--dangerously-skip-permissions
+--dangerously-bypass-approvals-and-sandbox

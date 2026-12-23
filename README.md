@@ -1,0 +1,83 @@
+# Uh-Oh Mono
+
+**A coding font that turns dangerous commands red, so you notice before you press Yes.**
+
+![Claude Code asking to run rm -rf, with the command in red](docs/prompt.png)
+
+AI agents ask you to approve commands all day. After the fiftieth "Do you want to proceed?", they all look the same. Uh-Oh Mono makes the bad ones look different.
+
+There is no extension and nothing running in the background. The red is part of the font.
+
+![A list of commands: the dangerous ones are red, the safe ones are not](docs/commands.png)
+
+## Install
+
+You need [Node.js](https://nodejs.org) 20 or newer.
+
+```sh
+npx github:MaqaKh/uh-oh-mono install
+```
+
+Then quit and reopen your editor. To see what would change first, add `--dry-run`.
+
+To remove the font and put your settings back:
+
+```sh
+npx github:MaqaKh/uh-oh-mono uninstall
+```
+
+The installer sets these in VS Code, Cursor, Windsurf and VSCodium:
+
+| Setting | Value | Why |
+|---|---|---|
+| `editor.fontFamily` | Uh-Oh Mono first, then your own | |
+| `editor.fontLigatures` | `true` | The red marks are ligatures |
+| `terminal.integrated.fontFamily` | Uh-Oh Mono first, then your own | |
+| `terminal.integrated.fontLigatures.enabled` | `true` | Same reason |
+| `terminal.integrated.gpuAcceleration` | `off` | With it on, the terminal draws one word at a time and never sees `rm -rf` whole |
+
+Turning GPU drawing off can make a very busy terminal slower. Use `--no-terminal` to skip the terminal settings, `--no-editor` to skip the editor ones, or `--font-only` to change no settings.
+
+## Where it works
+
+| App | Status |
+|---|---|
+| VS Code editor and terminal (macOS) | Works |
+| Claude Code in the VS Code terminal (macOS) | Works |
+| Cursor editor and terminal (macOS) | Worked with an early build |
+| Codex, Gemini CLI, IntelliJ, Terminal.app, iTerm2, Ghostty, Kitty | Not tested yet |
+| Windows and Linux | Not tested yet |
+
+An app needs to support both ligatures and colour fonts. With ligatures but no colour, the command should appear as a solid block instead of red.
+
+## What it can't do
+
+**This is a highlighter, not a guard.** It does not block anything, and a command that isn't red is not proven safe.
+
+- It only knows the exact text in [`rules.txt`](rules.txt). `rm -r -v -f` or a command hidden in a script will not turn red.
+- In a terminal, it misses commands whose words have different colours, such as a green `rm` and a yellow `-rf`.
+- It can't help when nobody is looking, for example when the agent runs without asking.
+- It sometimes marks harmless text, such as a tutorial that mentions `rm -rf`.
+
+## Add a command
+
+Add a line to [`rules.txt`](rules.txt) and rebuild:
+
+```sh
+pip install -r build/requirements.txt
+sh build/build-all.sh path/to/JetBrainsMono-2.304/fonts/ttf
+python test/test_font.py
+npm install && npm test
+```
+
+You can also add the red marks to your own monospaced `.ttf` font, if its licence allows changes:
+
+```sh
+python build/build.py MyFont.ttf MyFont-UhOh.ttf --name "My Uh-Oh Font"
+```
+
+Your font's own ligatures are replaced by the red marks.
+
+## Licence
+
+The fonts are based on [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and use the [SIL Open Font License 1.1](fonts/OFL.txt). The code is [MIT](LICENSE). This project is not connected to JetBrains.

@@ -1,0 +1,14 @@
+{
+  "name": "uh-oh-mono",
+  "version": "0.1.0",
+  "description": "A coding font that turns dangerous commands red, so you notice before you press Yes.",
+  "type": "module",
+  "bin": { "uh-oh-mono": "bin/cli.mjs" },
+  "files": ["bin", "fonts", "rules.txt"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=20" },
+  "license": "(MIT AND OFL-1.1)",
+  "repository": { "type": "git", "url": "git+https://github.com/MaqaKh/uh-oh-mono.git" },
+  "dependencies": { "jsonc-parser": "^3.3.1" },
+  "devDependencies": { "font-ligatures": "^1.4.1" }
+}
