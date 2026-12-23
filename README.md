@@ -2,17 +2,23 @@
 
 **A coding font that turns dangerous commands red, so you notice before you press Yes.**
 
-![Claude Code asking to run rm -rf, with the command in red](docs/prompt.png)
+![The same agent prompts side by side. In a normal font they all look alike. In Uh-Oh Mono, rm -rf, git push --force and curl piped to sudo bash are red](docs/demo.gif)
 
 AI agents ask you to approve commands all day. After the fiftieth "Do you want to proceed?", they all look the same. Uh-Oh Mono makes the bad ones look different.
 
 There is no extension and nothing running in the background. The red is part of the font.
 
+This is a real Claude Code prompt in VS Code:
+
+![Claude Code asking to run rm -rf, with the command in red](docs/prompt.png)
+
+And some of the commands it knows:
+
 ![A list of commands: the dangerous ones are red, the safe ones are not](docs/commands.png)
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 20 or newer.
+You need [Node.js](https://nodejs.org) 20 or newer. So far it has only been used on a Mac. Windows and Linux are supported by the installer, but not tested in real editors yet.
 
 ```sh
 npx github:MaqaKh/uh-oh-mono install
