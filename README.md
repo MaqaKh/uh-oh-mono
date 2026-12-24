@@ -21,7 +21,7 @@ And some of the commands it knows:
 You need [Node.js](https://nodejs.org) 20 or newer. So far it has only been used on a Mac. Windows and Linux are supported by the installer, but not tested in real editors yet.
 
 ```sh
-npx github:MaqaKh/uh-oh-mono install
+npx github:megadjou/uh-oh-mono install
 ```
 
 Then quit and reopen your editor. To see what would change first, add `--dry-run`.
@@ -29,7 +29,7 @@ Then quit and reopen your editor. To see what would change first, add `--dry-run
 To remove the font and put your settings back:
 
 ```sh
-npx github:MaqaKh/uh-oh-mono uninstall
+npx github:megadjou/uh-oh-mono uninstall
 ```
 
 The installer sets these in VS Code, Cursor, Windsurf and VSCodium:
@@ -61,7 +61,7 @@ Codex gives each part of a command its own colour, which hides it from the font.
 
 ## Make your own
 
-Your own words, your own font: **[maqakh.github.io/uh-oh-mono/make](https://maqakh.github.io/uh-oh-mono/make/)**
+Your own words, your own font: **[megadjou.github.io/uh-oh-mono/make](https://megadjou.github.io/uh-oh-mono/make/)**
 
 ![A web page where the words never, prod and password are red everywhere they appear](docs/make.png)
 
